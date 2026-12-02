@@ -40,9 +40,13 @@ infra/**/*.tfvars
 # Preferencias personales de esta máquina.
 .claude/settings.local.json
 
+# ── Evaluaciones de Antigravity (veredictos locales) ──────────
+.eval/
+
 # ── Copias de la skill Impeccable para otros asistentes ───────
 # Solo se versiona la de Claude Code (.claude/). Estas se quedan en disco.
-.agent/
+# En .agent/ solo se ignoran las skills: rules/ y workflows/ de Antigravity sí se versionan.
+.agent/skills/
 .agents/
 .codex/
 .cursor/
