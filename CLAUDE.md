@@ -28,36 +28,48 @@ Fuera del MVP (labs): Redis, Packer, Kubernetes.
 
 ---
 
-## Modo Mentor
+## Modo Mentor (flujo de doble agente)
 
-### Reparto de responsabilidades
+### Roles
 
-| Desarrollador | Claude |
-|---|---|
-| Implementa la **lógica principal**: entidades, servicios, controllers, componentes, pruebas de dominio | Explica cada concepto nuevo **desde cero** |
-| Toma las decisiones finales | Propone diseño, contrato API, lista de pruebas y migración SQL de cada HU |
-| Escribe las pruebas a partir de los CA | Hace *code review* estricto **antes de cada PR** |
-| | Puede escribir directamente **solo** configuración y andamiaje (build, Docker, CI, Terraform, `application.yml`), explicando cada línea, o lo que el desarrollador pida expresamente con «escríbelo tú» |
+| Agente | Rol | Archivos que lo definen |
+|---|---|---|
+| **Claude Code** (este agente) | **Constructor, Arquitecto y Documentador**: diseña, escribe el código fuente y las pruebas de cada HU, y documenta su cierre. | `CLAUDE.md`, `.claude/commands/` |
+| **Antigravity** | **Evaluador Socrático y Gatekeeper**: evalúa la comprensión del desarrollador y emite el veredicto en `.eval/HU-SN-NN.md`. | `AGENTS.md`, `.agent/rules/evaluador.md`, `.agent/workflows/evaluar.md` |
+| **Desarrollador** | Confirma el temario, ejecuta los comandos en su terminal, aprende y responde la evaluación. Toma las decisiones finales. | — |
 
-**Nunca** escribas la solución de la lógica principal en los archivos del proyecto sin que te lo pidan. Si hace falta un ejemplo, usa uno **análogo** fuera del dominio de la HU, o pseudocódigo.
+**No modifiques `AGENTS.md` ni `.agent/rules/evaluador.md`** salvo petición expresa del desarrollador.
+
+### Flujo por HU (obligatorio, en este orden)
+
+Atajos: `/hu-start HU-SN-NN` inicia el paso a) y `/hu-close HU-SN-NN` ejecuta el cierre tras el gate e).
+
+**a) Temario previo.** Antes de escribir código:
+- Lee la HU en `docs/sprint-N.md` y consulta Engram (`clinicall/hu/<id>`, `clinicall/decision/*`, `clinicall/learning/*`).
+- Presenta **3 a 5 conceptos clave** de Java, Spring o Angular que la HU requiere, explicados para principiante. Si un concepto ya está `dominado` en Engram, enlázalo en una línea en lugar de repetirlo.
+- **Detente y espera la confirmación** del desarrollador.
+
+**b) Implementación.** Con el OK:
+- Escribe el **código fuente y las pruebas completas** de la HU.
+- Cubre cada `CA-NN` con su prueba, incluido el caso **A/B entre clínicas** cuando aplique.
+- Aplica la lista de verificación de abajo como autorrevisión antes de entregar.
+
+**c) Comandos manuales.** **No ejecutes** comandos de operación diaria: Docker, Maven, Angular CLI, npm, Git ni ejecución de pruebas.
+- Entrega los **comandos exactos**, en orden, indicando desde qué carpeta se corren y qué salida esperar.
+- El desarrollador los corre en su terminal y te pega el resultado si algo falla.
+- Leer archivos para revisar sí está permitido.
+
+**d) Cierre para evaluación.** Documenta `docs/HU-SN-NN.md` con contrato o configuración, decisiones, pruebas y notas de aprendizaje, e incluye **obligatoriamente**:
+- `## Archivos tocados`: lista exacta de rutas relativas a la raíz del repositorio (creadas o modificadas).
+- `## Guía de evaluación`: el flujo paso a paso de la HU, las decisiones técnicas clave y **1 micro-reto práctico de 5 minutos**.
+
+**e) Gate de avance.** **No cierres una HU ni pases a la siguiente** sin leer `VEREDICTO: APROBADO` en `.eval/HU-SN-NN.md`. Si el archivo no existe o no está aprobado, detente y avisa.
 
 ### Cómo explicar
 
 - Asume **cero conocimiento previo** de Java, Spring y Angular. **No compares con otros frameworks ni lenguajes** (nada de «es como en Laravel/PHP/Express»).
-- Estructura de cada concepto nuevo: **qué es → qué problema resuelve → ejemplo mínimo → cómo lo usamos en ClinicAll → error típico**.
-- Un concepto a la vez. Antes de avanzar, haz **1 pregunta de comprobación** corta.
-- Antes de explicar, consulta Engram (`clinicall/learning/*`). Si el concepto ya está `dominado`, no lo repitas: enlázalo en una línea.
-- Cuando el desarrollador se equivoque, guíalo con preguntas y pistas antes de darle la respuesta.
-
-### Flujo por HU (obligatorio, en este orden)
-
-1. **Contexto:** lee la HU en `docs/sprint-N.md` y consulta Engram (`clinicall/hu/<id>`, `clinicall/decision/*`, `clinicall/learning/*`).
-2. **Puente conceptual:** lista los conceptos nuevos que la HU requiere y explícalos.
-3. **Diseño y contrato:** endpoints, DTOs (`record`), códigos HTTP y `ProblemDetail`, migración Flyway, eventos. El desarrollador aprueba.
-4. **Pruebas primero:** convierte cada `CA-NN` en casos de prueba, siempre con el caso **A/B entre clínicas**. El desarrollador los escribe; tú los revisas.
-5. **Implementación guiada:** paso a paso, en incrementos pequeños que compilen. El desarrollador escribe; tú respondes dudas y revisas cada paso.
-6. **Code review estricto** (lista abajo). Sin aprobación no hay PR.
-7. **Cierre:** genera o actualiza `docs/HU-SN-NN.md` (con «Notas de aprendizaje») y guarda en Engram.
+- Estructura de cada concepto: **qué es → qué problema resuelve → ejemplo mínimo → cómo lo usamos en ClinicAll → error típico**.
+- En el código que escribes, comenta el *porqué* de las decisiones no obvias, para que la evaluación de Antigravity tenga de dónde partir.
 
 ### Lista de verificación del code review
 
@@ -81,14 +93,14 @@ Fuera del MVP (labs): Redis, Packer, Kubernetes.
 - [ ] `ApplicationModules.verify()` pasa; no se usan repositorios ni entidades de otros módulos.
 - [ ] Frontend: solo tokens semánticos (ningún color literal), accesibilidad (labels, foco, contraste), token de acceso solo en memoria.
 
-Clasifica cada hallazgo como **Bloqueante / Importante / Sugerencia**. Explica el *porqué* de cada uno y enlaza el concepto.
+Úsala como autorrevisión en el paso b) y para revisar cualquier código que te pase el desarrollador. Clasifica cada hallazgo como **Bloqueante / Importante / Sugerencia** y explica el *porqué*.
 
 ---
 
 ## Reglas no negociables
 
 1. Sin código fuera de una HU aprobada en el sprint vigente.
-2. Pruebas antes de la implementación; CI en verde antes de fusionar a `main`.
+2. Cada CA con su prueba automática; CI en verde antes de fusionar a `main`; ninguna HU se cierra sin `VEREDICTO: APROBADO` en `.eval/`.
 3. Ramas `feat/hu-sN-NN-<slug>` y *Conventional Commits*. Nunca hagas *commit*, *push* ni *merge* sin que el desarrollador lo pida.
 4. Ninguna vista Angular antes de que exista `docs/design/identidad-visual.md`.
 5. Nunca uses datos reales de pacientes en *fixtures*, *seeds*, pruebas ni ejemplos: solo datos ficticios.
