@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "docs/design/archivo/referencia-agenda-clasica.html"
+        ],
+        "createdAt": "2026-12-01T20:31:46.558Z",
+        "reason": "Claude, per the direction contract: the only remaining side-tab is the 6px warning bar on table rows, the 'cambio encendido' signature of the Tablero de salidas direction the user chose"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "docs/design/referencia-agenda.html"
+        ],
+        "createdAt": "2026-12-01T20:43:57.754Z",
+        "reason": "Claude, per the direction contract: the 6px warning bar is the 'cambio encendido' signature of the Tablero de salidas direction the user chose; the 2px right edge is part of the full outline of the selected row (apple-design review finding 1)"
+      }
+    ]
+  }
+}

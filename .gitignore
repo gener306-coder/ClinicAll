@@ -1,0 +1,60 @@
+# ── Secretos y configuración local ─────────────────────────────
+# Las contraseñas viven en .env (nunca se versiona). .env.example sí se versiona.
+.env
+.env.*
+!.env.example
+
+# ── Backend (Java / Maven) ────────────────────────────────────
+backend/target/
+*.class
+*.log
+hs_err_pid*
+
+# ── Frontend (Angular / Node) ─────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+frontend/blob-report/
+
+# ── Infraestructura (Terraform, Sprint 6) ─────────────────────
+infra/**/.terraform/
+infra/**/*.tfstate
+infra/**/*.tfstate.*
+infra/**/*.tfvars
+!infra/**/*.tfvars.example
+
+# ── Herramientas de diseño (Impeccable) ───────────────────────
+# Se versionan config.json y surfaces/; lo demás es material de trabajo.
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/reference/
+.impeccable/review/
+.impeccable/critique/snapshots/
+
+# ── Claude Code ───────────────────────────────────────────────
+# Preferencias personales de esta máquina.
+.claude/settings.local.json
+
+# ── Copias de la skill Impeccable para otros asistentes ───────
+# Solo se versiona la de Claude Code (.claude/). Estas se quedan en disco.
+.agent/
+.agents/
+.codex/
+.cursor/
+.dsh/
+.gemini/
+.kiro/
+.opencode/
+
+# ── Editores y sistema operativo ──────────────────────────────
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
