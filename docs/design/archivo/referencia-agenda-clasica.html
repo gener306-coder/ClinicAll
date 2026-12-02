@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>(2) Agenda · Fisioterapia Arrayán — Boceto de referencia ClinicAll</title>
+<!-- HISTÓRICO: versión clásica (barra superior opaca), sustituida por la referencia con Liquid Glass (D-F0-33). Datos ficticios. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F5F7;--surface:#FFFFFF;--surface-2:#E9ECEF;--text:#0F1419;--muted:#4D5560;--border:#D7DBE0;--border-strong:#7D8590;
+  --accent:#2D3E8C;--accent-fg:#FFFFFF;--accent-text:#2D3E8C;
+  --warning:#FFD400;--warning-surface:#FFF4CC;--warning-text:#5C4300;
+  --success:#00696E;--success-surface:#E0F2F2;--danger:#B42318;--danger-surface:#FDECEA;--focus:#0F1419;
+  --bar:#0F1419;--bar-fg:#F1F3F5;--bar-muted:#AEB6C0;
+  --sans:"Atkinson Hyperlegible Next",system-ui,sans-serif;--mono:"Atkinson Hyperlegible Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0B0D10;--surface:#14181D;--surface-2:#1C2127;--text:#F1F3F5;--muted:#AEB6C0;--border:#2A3038;--border-strong:#78818C;
+  --accent:#97A3EE;--accent-fg:#0B0D10;--accent-text:#B0B9F3;
+  --warning:#FFD400;--warning-surface:#3A2F00;--warning-text:#FFE066;
+  --success:#6BCFD6;--success-surface:#0E2A2D;--danger:#FF9B85;--danger-surface:#3A1712;--focus:#F1F3F5;
+  --bar:#14181D;--bar-fg:#F1F3F5;--bar-muted:#AEB6C0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+body{font:400 1rem/1.5 var(--sans);color:var(--text);background:var(--bg);min-width:1280px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+button{font:inherit;cursor:pointer}
+
+/* Barra superior */
+.bar{height:64px;background:var(--bar);color:var(--bar-fg);display:flex;align-items:center;gap:28px;padding:0 28px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.0625rem}
+.mark{width:36px;height:36px;border-radius:8px;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-size:.9375rem}
+.bar nav{display:flex;gap:4px;height:100%}
+.bar nav a{display:flex;align-items:center;gap:8px;padding:0 14px;color:var(--bar-muted);text-decoration:none;border-bottom:3px solid transparent;margin-top:3px}
+.bar nav a[aria-current]{color:var(--bar-fg);font-weight:700;border-bottom-color:var(--accent)}
+.count{background:var(--warning);color:#0F1419;font:600 .8125rem/1 var(--mono);padding:4px 7px;border-radius:4px}
+.bar .sp{flex:1}
+.who{text-align:right;font-size:.875rem;line-height:1.3}.who small{display:block;color:var(--bar-muted)}
+.clock{font:700 1.375rem/1 var(--mono);font-variant-numeric:tabular-nums}
+.theme{background:transparent;color:var(--bar-fg);border:1px solid var(--bar-muted);border-radius:8px;height:40px;padding:0 12px;font-size:.875rem}
+
+/* Área de trabajo */
+.work{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;padding:24px 28px;align-items:start}
+.board{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.bh{display:flex;align-items:center;gap:16px;padding:20px 24px}
+.bh h1{font-size:1.75rem;line-height:1.2}
+.bh .date{color:var(--muted)}
+.bh .sp{flex:1}
+select,.btn,.ghost{height:40px;border-radius:8px;font-size:.9375rem}
+select{font:inherit;font-size:.9375rem;padding:0 12px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text)}
+.btn{background:var(--accent);color:var(--accent-fg);border:0;padding:0 18px;font-weight:700}
+.ghost{background:var(--surface);color:var(--text);border:1px solid var(--border-strong);padding:0 14px}
+.summary{display:flex;gap:28px;padding:0 24px 16px;color:var(--muted);font-size:.9375rem}
+.summary b{color:var(--text);font:700 1.125rem var(--mono);margin-right:6px}
+
+table{width:100%;border-collapse:collapse}
+th{font:600 .8125rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:12px 16px;background:var(--surface-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{padding-left:24px}
+td{padding:0 16px;height:64px;border-bottom:1px solid var(--border);vertical-align:middle}
+.t{font:700 1.375rem/1 var(--mono);font-variant-numeric:tabular-nums}
+.pt b{display:block;font-size:1.0625rem}.pt small{color:var(--muted);font-size:.875rem}
+.dim td{color:var(--muted)}.dim .t{font-weight:500}.dim .pt b{font-weight:400}
+tr.sel td{background:var(--surface-2);box-shadow:inset 0 2px 0 var(--text),inset 0 -2px 0 var(--text)}
+tr.sel td:first-child{box-shadow:inset 2px 0 0 var(--text),inset 0 2px 0 var(--text),inset 0 -2px 0 var(--text)}
+tr.sel td:last-child{box-shadow:inset -2px 0 0 var(--text),inset 0 2px 0 var(--text),inset 0 -2px 0 var(--text)}
+tbody tr{cursor:pointer}tbody tr:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+/* Firma: cambio encendido */
+tr.lit td{background:var(--warning-surface)}
+tr.lit td:first-child{box-shadow:inset 6px 0 0 var(--warning)}
+tr.sel.lit td{background:var(--warning-surface)}
+tr.sel.lit td:first-child{box-shadow:inset 6px 0 0 var(--warning),inset 0 2px 0 var(--text),inset 0 -2px 0 var(--text)}
+.chg{display:block;color:var(--warning-text);font-size:.875rem;font-weight:700}
+.seen{height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:.875rem;margin-left:8px}
+.strong{background:var(--text);color:var(--surface);border:0;padding:0 18px;font-weight:700;height:40px;border-radius:8px;font-size:.9375rem}
+.summary{align-items:center}.summary .ghost{margin-left:auto;height:40px}
+
+/* Chips de estado */
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:4px;font-weight:700;font-size:.8125rem;white-space:nowrap;border:1.5px solid}
+.c-conf{color:var(--text);border-color:var(--text)}
+.c-arr{color:var(--success);border-color:var(--success)}.c-arr::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-now{background:var(--text);color:var(--surface);border-color:var(--text)}
+.c-pend{background:var(--warning);color:#0F1419;border-color:var(--warning)}
+.c-ver{color:var(--muted);border-color:var(--muted);border-style:dashed}
+.c-ns{color:var(--muted);border-color:var(--muted)}.c-ns::before{content:"⊘";font-weight:400}
+.c-txt{border:0;padding:0;color:var(--muted);font-weight:400}
+
+/* Panel derecho */
+.side{display:flex;flex-direction:column;gap:24px}
+.pass{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.ph{background:var(--accent);color:var(--accent-fg);padding:16px 20px}
+.ph small{font:600 .8125rem var(--mono);text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+.ph h2{font-size:1.375rem;line-height:1.3}
+.segs{display:grid;grid-template-columns:1fr 1fr}
+.seg{padding:14px 20px;border-bottom:1px dashed var(--border-strong)}
+.seg:nth-child(odd){border-right:1px dashed var(--border-strong)}
+.seg.full{grid-column:1/-1;border-right:0}
+.lbl{display:block;font:600 .8125rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.seg .v{font-size:1.25rem;font-weight:700}
+.seg .v.mono{font-size:1.375rem}
+.pa{display:flex;gap:8px;padding:16px 20px}
+.queue{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.queue h3{font-size:1.125rem;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.req{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--border)}
+.req b{font-size:1rem}.req .meta{color:var(--muted);font-size:.875rem;grid-column:1}
+.req .exp{grid-column:1;color:var(--warning-text);font-weight:700;font-size:.875rem}
+.req .ghost{grid-row:1/4;grid-column:2;align-self:center}
+.foot{padding:8px 28px 28px;color:var(--muted);font-size:.8125rem}
+
+/* Aviso de concurrencia (409) */
+.toast{background:var(--surface);color:var(--text);border:2px solid var(--danger);border-radius:10px;padding:14px 16px;box-shadow:0 8px 24px rgb(0 0 0/.16);font-size:.9375rem}
+.toast b{display:block;margin-bottom:2px}
+
+@media (prefers-reduced-motion:no-preference){tr{transition:background-color .2s ease-out}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="mark" aria-hidden="true">FA</span>Fisioterapia Arrayán</div>
+  <nav aria-label="Principal">
+    <a href="#" aria-current="page">Agenda</a>
+    <a href="#">Pacientes</a>
+    <a href="#">Solicitudes <span class="count" aria-label="2 solicitudes por confirmar">2</span></a>
+    <a href="#">Servicios</a>
+    <a href="#">Configuración</a>
+  </nav>
+  <div class="sp"></div>
+  <div class="who">Lucía Fernández<small>Recepción</small></div>
+  <div class="clock" aria-label="Hora actual 11:20">11:20</div>
+</header>
+
+<div class="work">
+  <section class="board" aria-labelledby="t-hoy">
+    <div class="bh">
+      <div><h1 id="t-hoy">Citas de hoy</h1><div class="date">Martes 1 de diciembre de 2026</div></div>
+      <div class="sp"></div>
+      <label class="sr" for="f-prof">Profesional</label>
+      <select id="f-prof"><option>Todos los fisioterapeutas</option><option>Mariana Ochoa</option><option>Diego Rentería</option></select>
+      <button class="btn" type="button">Nueva cita</button>
+    </div>
+    <div class="summary"><span><b>11</b>citas</span><span><b>2</b>en sala de espera</span><span><b>1</b>no asistió</span><span><b>2</b>cambios sin ver</span><button class="ghost" type="button">Marcar todos como vistos</button></div>
+    <table>
+      <thead><tr><th scope="col">Hora</th><th scope="col">Paciente</th><th scope="col">Servicio</th><th scope="col">Profesional</th><th scope="col">Estado</th></tr></thead>
+      <tbody>
+        <tr class="dim" tabindex="0"><td class="t">09:00</td><td class="pt"><b>Ana Beltrán</b></td><td>Valoración inicial</td><td>Mariana Ochoa</td><td><span class="chip c-txt">Atendida</span></td></tr>
+        <tr class="dim" tabindex="0"><td class="t">09:30</td><td class="pt"><b>Patricia Gómez</b></td><td>Drenaje linfático</td><td>Diego Rentería</td><td><span class="chip c-ns">No asistió</span></td></tr>
+        <tr class="dim" tabindex="0"><td class="t">10:00</td><td class="pt"><b>Jorge Medina</b></td><td>Rehabilitación de rodilla</td><td>Mariana Ochoa</td><td><span class="chip c-txt">Atendida</span></td></tr>
+        <tr class="dim" tabindex="0"><td class="t">10:30</td><td class="pt"><b>Luis Navarro</b></td><td>Terapia deportiva</td><td>Diego Rentería</td><td><span class="chip c-txt">Atendida</span></td></tr>
+        <tr tabindex="0"><td class="t">11:00</td><td class="pt"><b>Valeria Cruz</b><small>14 años · tutora Laura Cruz</small></td><td>Terapia postural</td><td>Mariana Ochoa</td><td><span class="chip c-now">En consulta</span></td></tr>
+        <tr class="sel lit" tabindex="0" aria-selected="true"><td class="t">11:30</td><td class="pt"><b>Elena Rosas</b><span class="chg">Cambió: llegó a las <span class="mono">11:14</span></span></td><td>Rehabilitación lumbar</td><td>Diego Rentería</td><td><span class="chip c-arr">Llegó 11:14</span><button class="seen" type="button">Marcar visto</button></td></tr>
+        <tr tabindex="0"><td class="t">12:00</td><td class="pt"><b>Ramón Ibarra</b></td><td>Rehabilitación de hombro</td><td>Mariana Ochoa</td><td><span class="chip c-conf">Confirmada</span></td></tr>
+        <tr class="lit" tabindex="0"><td class="t">12:30</td><td class="pt"><b>Tomás Aguilar</b><span class="chg">Cambió: antes <span class="mono">13:00</span></span></td><td>Valoración inicial</td><td>Diego Rentería</td><td><span class="chip c-conf">Confirmada</span><button class="seen" type="button">Marcar visto</button></td></tr>
+        <tr tabindex="0"><td class="t">16:00</td><td class="pt"><b>Héctor Salas</b><small>16 años · solicitud web</small></td><td>Valoración inicial</td><td>Diego Rentería</td><td><span class="chip c-pend">Por confirmar · vence 14:00</span></td></tr>
+        <tr tabindex="0"><td class="t">17:00</td><td class="pt"><b>Paola Ríos</b></td><td>Drenaje linfático</td><td>Mariana Ochoa</td><td><span class="chip c-conf">Confirmada</span></td></tr>
+        <tr tabindex="0"><td class="t">17:30</td><td class="pt"><b>Solicitud en verificación</b><small>Código enviado por correo</small></td><td>Valoración inicial</td><td>Diego Rentería</td><td><span class="chip c-ver">Esperando verificación</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <aside class="side" aria-label="Detalle y pendientes">
+    <section class="pass" aria-labelledby="p-name">
+      <div class="ph"><h2 id="p-name">Elena Rosas</h2></div>
+      <div class="segs">
+        <div class="seg"><span class="lbl">Hora</span><span class="v mono">11:30</span></div>
+        <div class="seg"><span class="lbl">Duración</span><span class="v mono">50 min</span></div>
+        <div class="seg"><span class="lbl">Profesional</span><span class="v">Diego Rentería</span></div>
+        <div class="seg"><span class="lbl">Llegada</span><span class="v mono">11:14</span></div>
+        <div class="seg full"><span class="lbl">Servicio</span><span class="v">Rehabilitación lumbar</span></div>
+        <div class="seg full"><span class="lbl">Teléfono</span><span class="v mono" style="font-size:1.125rem;font-weight:500">+52 33 1234 5678</span></div>
+      </div>
+      <div class="pa"><button class="strong" type="button">Pasar a consulta</button><button class="ghost" type="button">Reprogramar</button></div>
+    </section>
+
+    <section class="queue" aria-labelledby="q-t">
+      <h3 id="q-t">Solicitudes por confirmar <span class="count">2</span></h3>
+      <div class="req"><b>Héctor Salas · 16 años</b><span class="meta">Hoy <span class="mono">16:00</span> · Diego Rentería</span><span class="exp">Vence a las <span class="mono">14:00</span></span><button class="ghost" type="button">Revisar y confirmar</button></div>
+      <div class="req"><b>Karla Méndez</b><span class="meta">Mié 2 dic <span class="mono">10:00</span> · Mariana Ochoa</span><span class="exp">Vence en <span class="mono">3 h 40 min</span></span><button class="ghost" type="button">Revisar y confirmar</button></div>
+    </section>
+
+    <div class="toast" role="status"><b>Ese horario ya está ocupado</b>Diego Rentería atiende a Elena Rosas de <span class="mono">11:30</span> a <span class="mono">12:20</span>. Elige otra hora para Tomás Aguilar.</div>
+    <p class="foot" style="padding:0">Arriba: ejemplo del aviso cuando un horario ya está ocupado (error 409).</p>
+  </aside>
+</div>
+<p class="foot">Vista previa del boceto: <button class="ghost" type="button" style="height:32px;font-size:.8125rem" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">Alternar claro / oscuro</button> (en la app, la apariencia sigue al sistema y se cambia en Configuración › Apariencia).</p>
+<p class="foot">con ClinicAll · Boceto de referencia de <code>docs/design/identidad-visual.md</code> · datos ficticios</p>
+
+<div class="sr" aria-live="polite">Elena Rosas llegó a las 11:14.</div>
+</body>
+</html>
