@@ -60,9 +60,13 @@ Al terminar, el Sprint 1 puede empezar a escribir lógica de negocio sin tocar i
 
 ## 5. Historias de usuario
 
-> Formato: *Como … quiero … para …*. Cada criterio de aceptación (CA) es verificable. **[Dev]** = lo implementa el desarrollador con guía; **[Claude]** = andamiaje o configuración que Claude puede escribir explicando cada línea (`CLAUDE.md` › Reparto).
+> Formato: *Como … quiero … para …*. Cada criterio de aceptación (CA) es verificable.
+>
+> **Flujo de doble agente (desde el 2 de diciembre de 2026, `CLAUDE.md` › Modo Mentor):** Claude Code escribe el código y las pruebas de todas las tareas tras el temario confirmado; el desarrollador ejecuta los comandos (Docker, Maven, npm, Git, pruebas) y las acciones en GitHub; Antigravity evalúa antes del cierre. Las etiquetas **[Dev]** / **[Claude]** de las tareas quedan como referencia histórica: hoy **[Dev]** solo marca lo que requiere una acción manual del desarrollador (comandos, GitHub, verificaciones manuales).
 
-### HU-S0-01 · Repositorio y convenciones
+### HU-S0-01 · Repositorio y convenciones ✅ Completada
+
+> Cerrada el 2 de diciembre de 2026 con `VEREDICTO: APROBADO` (Antigravity). Detalle: [`docs/HU-S0-01.md`](HU-S0-01.md).
 
 *Como desarrollador quiero un repositorio con estructura y reglas claras para trabajar siempre de la misma forma.*
 
@@ -75,10 +79,10 @@ Al terminar, el Sprint 1 puede empezar a escribir lógica de negocio sin tocar i
 | CA-03 | `.gitignore` excluye `target/`, `node_modules/`, `dist/`, `.env`, `.impeccable/mocks/`, `.impeccable/review/` y archivos del IDE. `.env.example` lista las variables sin valores secretos. |
 | CA-04 | `.editorconfig` fija UTF-8, LF y la indentación por tipo de archivo. |
 | CA-05 | `.github/pull_request_template.md` incluye la lista de revisión de `CLAUDE.md` (seguridad, datos, calidad, frontend). |
-| CA-06 | El repositorio existe en GitHub con `main` protegida: PR obligatorio, CI en verde obligatoria y sin *push* directo. |
+| CA-06 | El repositorio existe en GitHub con `main` protegida: PR obligatorio, CI en verde obligatoria y sin *push* directo. El *check* de CI obligatorio se activa en HU-S0-07 (CA-05), cuando exista el primer *workflow*. |
 
 **Tareas:**
-- T-S0-01 [Dev] `git init`, primer *commit* y repositorio remoto (privado).
+- T-S0-01 [Dev] `git init`, primer *commit* y repositorio remoto **público** (decisión del 2 de diciembre de 2026: la protección de ramas no está disponible en repositorios privados de cuentas gratuitas; el repositorio no contiene secretos ni datos reales). Los commits usan el correo *noreply* de GitHub.
 - T-S0-02 [Claude] `.gitignore`, `.editorconfig`, `.env.example` y plantilla de PR.
 - T-S0-03 [Dev] `README.md` de arranque (Claude revisa).
 - T-S0-04 [Dev] Protección de `main` en GitHub (Claude guía).
