@@ -62,7 +62,7 @@ Al terminar, el Sprint 1 puede empezar a escribir lógica de negocio sin tocar i
 
 > Formato: *Como … quiero … para …*. Cada criterio de aceptación (CA) es verificable.
 >
-> **Flujo de doble agente (desde el 2 de diciembre de 2026, `CLAUDE.md` › Modo Mentor):** Claude Code escribe el código y las pruebas de todas las tareas tras el temario confirmado; el desarrollador ejecuta los comandos (Docker, Maven, npm, Git, pruebas) y las acciones en GitHub; Antigravity evalúa antes del cierre. Las etiquetas **[Dev]** / **[Claude]** de las tareas quedan como referencia histórica: hoy **[Dev]** solo marca lo que requiere una acción manual del desarrollador (comandos, GitHub, verificaciones manuales).
+> **Flujo directo (desde el 21 de diciembre de 2026, `CLAUDE.md` › Modo Mentor):** Claude Code escribe el código y las pruebas de todas las tareas, ejecuta los comandos y verifica; al final hay un repaso corto en el chat. El desarrollador revisa, decide y pide el *commit*, el PR y el *merge*. Sustituye al flujo de doble agente con Antigravity (2–21 de diciembre). Las etiquetas **[Dev]** / **[Claude]** de las tareas quedan como referencia histórica: hoy **[Dev]** solo marca lo que requiere una acción del desarrollador en GitHub o una decisión suya.
 
 ### HU-S0-01 · Repositorio y convenciones ✅ Completada
 
@@ -87,7 +87,9 @@ Al terminar, el Sprint 1 puede empezar a escribir lógica de negocio sin tocar i
 - T-S0-03 [Dev] `README.md` de arranque (Claude revisa).
 - T-S0-04 [Dev] Protección de `main` en GitHub (Claude guía).
 
-### HU-S0-02 · Entorno local con Docker Compose
+### HU-S0-02 · Entorno local con Docker Compose ✅ Completada
+
+> Verificada el 21 de diciembre de 2026 (CA-01 a CA-06 en verde; `verify-db.sh` 9/9 en desarrollo y pruebas). Detalle: [`docs/HU-S0-02.md`](HU-S0-02.md).
 
 *Como desarrollador quiero levantar la base de datos y el correo de pruebas con un comando para no instalar nada más en mi máquina.*
 
@@ -104,8 +106,8 @@ Al terminar, el Sprint 1 puede empezar a escribir lógica de negocio sin tocar i
 
 **Tareas:**
 - T-S0-05 [Claude] `compose.yaml` y `compose.testing.yaml`.
-- T-S0-06 [Dev] Script `infra/local/db-init/01-roles.sql` (Claude explica `GRANT`, `ALTER DEFAULT PRIVILEGES` y propietarios).
-- T-S0-07 [Dev] Comprobación manual de CA-03 con `psql` y nota en el cierre de la HU.
+- T-S0-06 [Claude] Script `infra/local/db-init/01-roles.sh` (shell y no `.sql`, para leer las contraseñas del entorno sin escribirlas en el repositorio; aprobado el 8 de diciembre de 2026).
+- T-S0-07 [Claude] Ejecutar la verificación automática `infra/local/verify-db.sh` (CA-02, CA-03 y privilegios por defecto de D-F0-23) y anotar el resultado en el cierre de la HU.
 
 ### HU-S0-03 · Esqueleto del backend
 

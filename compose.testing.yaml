@@ -1,0 +1,48 @@
+# Entorno efímero para pruebas E2E de ClinicAll (HU-S0-02, CA-05).
+# Uso, desde la raíz del repositorio:
+#   docker compose -f compose.testing.yaml up -d      # levantar
+#   docker compose -f compose.testing.yaml down       # destruir (no queda ningún dato)
+#
+# Diferencias con compose.yaml:
+#   - Otro nombre de proyecto: puede convivir con el entorno de desarrollo.
+#   - Otros puertos (55432, 11025, 18025): no chocan con los de desarrollo.
+#   - SIN volumen persistente: los datos viven en memoria (tmpfs) y cada arranque empieza limpio.
+
+name: clinicall-testing
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Falta POSTGRES_DB en .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+      CLINICALL_OWNER_USER: ${CLINICALL_OWNER_USER:?Falta CLINICALL_OWNER_USER en .env}
+      CLINICALL_OWNER_PASSWORD: ${CLINICALL_OWNER_PASSWORD:?Falta CLINICALL_OWNER_PASSWORD en .env}
+      CLINICALL_APP_USER: ${CLINICALL_APP_USER:?Falta CLINICALL_APP_USER en .env}
+      CLINICALL_APP_PASSWORD: ${CLINICALL_APP_PASSWORD:?Falta CLINICALL_APP_PASSWORD en .env}
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      # Datos en memoria: más rápido y nada persiste al bajar el entorno.
+      - /var/lib/postgresql
+    volumes:
+      # Los mismos roles que en desarrollo: las pruebas validan los mismos permisos.
+      - ./infra/local/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:11025:1025"
+      - "127.0.0.1:18025:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
