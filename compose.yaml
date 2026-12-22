@@ -1,0 +1,56 @@
+# Entorno local de desarrollo de ClinicAll (HU-S0-02).
+# Uso, desde la raíz del repositorio:  docker compose up -d
+# Las credenciales salen de .env (copia de .env.example, ignorado por Git).
+
+name: clinicall
+
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      # `${VAR:?mensaje}` detiene Compose con un error claro si falta la variable en .env.
+      POSTGRES_DB: ${POSTGRES_DB:?Falta POSTGRES_DB en .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+      # Las lee infra/local/db-init/01-roles.sh para crear los roles de D-F0-23.
+      CLINICALL_OWNER_USER: ${CLINICALL_OWNER_USER:?Falta CLINICALL_OWNER_USER en .env}
+      CLINICALL_OWNER_PASSWORD: ${CLINICALL_OWNER_PASSWORD:?Falta CLINICALL_OWNER_PASSWORD en .env}
+      CLINICALL_APP_USER: ${CLINICALL_APP_USER:?Falta CLINICALL_APP_USER en .env}
+      CLINICALL_APP_PASSWORD: ${CLINICALL_APP_PASSWORD:?Falta CLINICALL_APP_PASSWORD en .env}
+    ports:
+      # Solo en 127.0.0.1: la base no queda expuesta a otras máquinas de tu red.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # PostgreSQL 18 guarda los datos bajo /var/lib/postgresql (ya no en .../data).
+      - postgres-data:/var/lib/postgresql
+      # Scripts que la imagen ejecuta solo la primera vez, con el volumen vacío.
+      - ./infra/local/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # "Listo", no solo "encendido": acepta conexiones a la base del proyecto.
+      # -h 127.0.0.1 (TCP) es clave: durante la inicialización la imagen arranca un servidor
+      # temporal solo por socket local; por TCP no hay respuesta hasta que el script de roles
+      # terminó y arrancó el servidor definitivo.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  mailpit:
+    # Servidor de correo falso: atrapa los emails (p. ej. el OTP de la reserva) para verlos en el navegador.
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"   # SMTP: aquí enviará los correos el backend
+      - "127.0.0.1:8025:8025"   # Interfaz web: http://localhost:8025
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  # Volumen con nombre: los datos sobreviven a `docker compose down`.
+  # Solo `docker compose down -v` lo borra (y con él, la base de desarrollo).
+  postgres-data:

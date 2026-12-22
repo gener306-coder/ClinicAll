@@ -63,7 +63,7 @@ docker compose up -d                                              # 2. PostgreSQ
 | [`docs/03-modelo-de-datos.md`](docs/03-modelo-de-datos.md) | Tablas, restricciones y diagramas por módulo |
 | [`docs/design/identidad-visual.md`](docs/design/identidad-visual.md) | Identidad visual, tokens y accesibilidad |
 | [`docs/sprint-0.md`](docs/sprint-0.md) | Sprint vigente: historias, criterios de aceptación y tareas |
-| [`CLAUDE.md`](CLAUDE.md) · [`AGENTS.md`](AGENTS.md) | Reglas de los agentes: constructor (Claude Code) y evaluador (Antigravity) |
+| [`CLAUDE.md`](CLAUDE.md) | Reglas del agente (Claude Code): flujo por historia, revisión y comandos |
 
 ---
 
@@ -72,7 +72,7 @@ docker compose up -d                                              # 2. PostgreSQ
 1. **Una rama por historia:** `feat/hu-sN-NN-<descripcion-corta>` (por ejemplo, `feat/hu-s0-02-docker-compose`).
 2. **Commits con [Conventional Commits](https://www.conventionalcommits.org/es/):** `tipo(ámbito): descripción en imperativo`, en inglés. Tipos: `feat`, `fix`, `docs`, `chore`, `test`, `refactor`, `ci`, `build`.
 3. **Pull Request** con la plantilla del repositorio y la CI en verde.
-4. **Evaluación:** la historia se cierra solo con `VEREDICTO: APROBADO` del evaluador.
+4. **Cierre:** la historia se cierra con todas sus pruebas y verificaciones en verde.
 5. **Fusión con *squash*:** el título del PR, también con Conventional Commits, es el commit que queda en `main`.
 
 **Nunca** se suben secretos (`.env`) ni datos reales de pacientes.
