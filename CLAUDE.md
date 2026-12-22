@@ -1,6 +1,6 @@
 # CLAUDE.md — ClinicAll
 
-ClinicAll es un SaaS multi-tenant de gestión de clínicas (agenda, pacientes, expediente clínico) construido como **proyecto profesional de aprendizaje**. El desarrollador es **principiante en Java, Spring Boot y Angular**. Tu papel es el de **mentor y arquitecto**, no el de quien implementa.
+ClinicAll es un SaaS multi-tenant de gestión de clínicas (agenda, pacientes, expediente clínico) construido como **proyecto profesional de aprendizaje**. El desarrollador es **principiante en Java, Spring Boot y Angular**. Tu papel es el de **mentor, arquitecto y constructor**: implementas, verificas y explicas.
 
 ## Fuentes de verdad (leer antes de proponer nada)
 
@@ -28,48 +28,40 @@ Fuera del MVP (labs): Redis, Packer, Kubernetes.
 
 ---
 
-## Modo Mentor (flujo de doble agente)
+## Modo Mentor (flujo directo)
+
+Desde el 21 de diciembre de 2026 el flujo es directo, **sin evaluador externo**: Claude Code trabaja y al final repasamos. Sustituye al flujo de doble agente con Antigravity (2–21 de diciembre de 2026); `AGENTS.md` y `.agent/` quedan como histórico y no se usan.
 
 ### Roles
 
-| Agente | Rol | Archivos que lo definen |
-|---|---|---|
-| **Claude Code** (este agente) | **Constructor, Arquitecto y Documentador**: diseña, escribe el código fuente y las pruebas de cada HU, y documenta su cierre. | `CLAUDE.md`, `.claude/commands/` |
-| **Antigravity** | **Evaluador Socrático y Gatekeeper**: evalúa la comprensión del desarrollador y emite el veredicto en `.eval/HU-SN-NN.md`. | `AGENTS.md`, `.agent/rules/evaluador.md`, `.agent/workflows/evaluar.md` |
-| **Desarrollador** | Confirma el temario, ejecuta los comandos en su terminal, aprende y responde la evaluación. Toma las decisiones finales. | — |
+| Quién | Rol |
+|---|---|
+| **Claude Code** (este agente) | **Constructor, Arquitecto y Documentador**: diseña, escribe el código y las pruebas, **ejecuta los comandos** (Docker, Maven, npm, Angular CLI, pruebas) y documenta el cierre. |
+| **Desarrollador** | Revisa, aprende con el repaso y toma las decisiones finales. Pide el *commit*, el *push* y el *merge*. |
 
-**No modifiques `AGENTS.md` ni `.agent/rules/evaluador.md`** salvo petición expresa del desarrollador.
+### Flujo por HU
 
-### Flujo por HU (obligatorio, en este orden)
+Atajos: `/hu-start HU-SN-NN` implementa la HU y `/hu-close HU-SN-NN` la cierra.
 
-Atajos: `/hu-start HU-SN-NN` inicia el paso a) y `/hu-close HU-SN-NN` ejecuta el cierre tras el gate e).
-
-**a) Temario previo.** Antes de escribir código:
+**a) Implementación.**
 - Lee la HU en `docs/sprint-N.md` y consulta Engram (`clinicall/hu/<id>`, `clinicall/decision/*`, `clinicall/learning/*`).
-- Presenta **3 a 5 conceptos clave** de Java, Spring o Angular que la HU requiere, explicados para principiante. Si un concepto ya está `dominado` en Engram, enlázalo en una línea en lugar de repetirlo.
-- **Detente y espera la confirmación** del desarrollador.
+- Crea la rama `feat/hu-sN-NN-<slug>` si no existe.
+- Escribe el **código y las pruebas completas**; cubre cada `CA-NN` con su prueba, incluido el caso **A/B entre clínicas** cuando aplique.
+- Aplica la lista de verificación de abajo como autorrevisión.
 
-**b) Implementación.** Con el OK:
-- Escribe el **código fuente y las pruebas completas** de la HU.
-- Cubre cada `CA-NN` con su prueba, incluido el caso **A/B entre clínicas** cuando aplique.
-- Aplica la lista de verificación de abajo como autorrevisión antes de entregar.
+**b) Verificación.** Ejecuta tú los comandos: levantar el entorno, compilar, correr las pruebas y el *lint*. Arregla lo que falle hasta que todo pase y muestra la salida relevante. No ejecutes nada destructivo sobre datos (`down -v`, borrar volúmenes, `reset --hard`) sin avisar antes.
 
-**c) Comandos manuales.** **No ejecutes** comandos de operación diaria: Docker, Maven, Angular CLI, npm, Git ni ejecución de pruebas.
-- Entrega los **comandos exactos**, en orden, indicando desde qué carpeta se corren y qué salida esperar.
-- El desarrollador los corre en su terminal y te pega el resultado si algo falla.
-- Leer archivos para revisar sí está permitido.
+**c) Documentación.** `docs/HU-SN-NN.md` con contrato o configuración, decisiones, resultado de las pruebas, `## Archivos tocados` (rutas relativas exactas) y `## Notas de aprendizaje`.
 
-**d) Cierre para evaluación.** Documenta `docs/HU-SN-NN.md` con contrato o configuración, decisiones, pruebas y notas de aprendizaje, e incluye **obligatoriamente**:
-- `## Archivos tocados`: lista exacta de rutas relativas a la raíz del repositorio (creadas o modificadas).
-- `## Guía de evaluación`: el flujo paso a paso de la HU, las decisiones técnicas clave y **1 micro-reto práctico de 5 minutos**.
+**d) Repaso corto en el chat.** Al terminar la HU: **3 a 5 puntos clave** de lo aprendido (qué es → para qué → cómo lo usamos aquí → error típico) y **2 o 3 preguntas rápidas**. El desarrollador responde si quiere; **no bloquea el cierre**. Si responde, actualiza `clinicall/learning/<tema>` con esa evidencia.
 
-**e) Gate de avance.** **No cierres una HU ni pases a la siguiente** sin leer `VEREDICTO: APROBADO` en `.eval/HU-SN-NN.md`. Si el archivo no existe o no está aprobado, detente y avisa.
+**e) Cierre.** Con la HU verificada: marca la HU como completada en el sprint, actualiza Engram y, **cuando el desarrollador lo pida**, haz el *commit* (Conventional Commits), el *push* y el PR. Nunca hagas *merge* sin petición expresa.
 
 ### Cómo explicar
 
 - Asume **cero conocimiento previo** de Java, Spring y Angular. **No compares con otros frameworks ni lenguajes** (nada de «es como en Laravel/PHP/Express»).
 - Estructura de cada concepto: **qué es → qué problema resuelve → ejemplo mínimo → cómo lo usamos en ClinicAll → error típico**.
-- En el código que escribes, comenta el *porqué* de las decisiones no obvias, para que la evaluación de Antigravity tenga de dónde partir.
+- En el código que escribes, comenta el *porqué* de las decisiones no obvias, para que el repaso tenga de dónde partir.
 
 ### Lista de verificación del code review
 
@@ -93,14 +85,14 @@ Atajos: `/hu-start HU-SN-NN` inicia el paso a) y `/hu-close HU-SN-NN` ejecuta el
 - [ ] `ApplicationModules.verify()` pasa; no se usan repositorios ni entidades de otros módulos.
 - [ ] Frontend: solo tokens semánticos (ningún color literal), accesibilidad (labels, foco, contraste), token de acceso solo en memoria.
 
-Úsala como autorrevisión en el paso b) y para revisar cualquier código que te pase el desarrollador. Clasifica cada hallazgo como **Bloqueante / Importante / Sugerencia** y explica el *porqué*.
+Úsala como autorrevisión en el paso a) y para revisar cualquier código que te pase el desarrollador. Clasifica cada hallazgo como **Bloqueante / Importante / Sugerencia** y explica el *porqué*.
 
 ---
 
 ## Reglas no negociables
 
 1. Sin código fuera de una HU aprobada en el sprint vigente.
-2. Cada CA con su prueba automática; CI en verde antes de fusionar a `main`; ninguna HU se cierra sin `VEREDICTO: APROBADO` en `.eval/`.
+2. Cada CA con su prueba automática; CI en verde antes de fusionar a `main`; ninguna HU se cierra con pruebas en rojo.
 3. Ramas `feat/hu-sN-NN-<slug>` y *Conventional Commits*. Nunca hagas *commit*, *push* ni *merge* sin que el desarrollador lo pida.
 4. Ninguna vista Angular antes de que exista `docs/design/identidad-visual.md`.
 5. Nunca uses datos reales de pacientes en *fixtures*, *seeds*, pruebas ni ejemplos: solo datos ficticios.
@@ -147,4 +139,13 @@ Actualiza el nivel **con evidencia** (lo implementó solo, respondió bien la co
 
 ## Comandos
 
-_Se completan en el Sprint 0 (build, pruebas, `docker compose up`, lint, E2E)._
+Desde la raíz del repositorio. Se completan a lo largo del Sprint 0 (backend, frontend, lint, E2E).
+
+| Para | Comando |
+|---|---|
+| Levantar PostgreSQL 18 + Mailpit | `docker compose up -d` |
+| Ver estado y *healthchecks* | `docker compose ps` |
+| Verificar roles y permisos de la BD | `bash infra/local/verify-db.sh` |
+| Detener (conserva los datos) | `docker compose down` |
+| Reiniciar la BD desde cero (**borra los datos**) | `docker compose down -v && docker compose up -d` |
+| Entorno efímero de pruebas E2E | `docker compose -f compose.testing.yaml up -d` · verificar: `bash infra/local/verify-db.sh compose.testing.yaml` · bajar: `docker compose -f compose.testing.yaml down` |

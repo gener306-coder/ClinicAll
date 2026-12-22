@@ -1,4 +1,5 @@
-Iniciemos la historia `$ARGUMENTS` siguiendo estrictamente el Modo Mentor de `CLAUDE.md`.
-1. Verifica que `$ARGUMENTS` exista en el Sprint vigente.
-2. Dame primero el temario breve (3 a 5 conceptos clave explicados para principiante).
-3. Detente y espera mi confirmación antes de escribir código.
+Implementemos la historia `$ARGUMENTS` con el flujo directo de `CLAUDE.md` › Modo Mentor.
+1. Verifica que `$ARGUMENTS` exista en el Sprint vigente y consulta Engram.
+2. Crea la rama `feat/hu-sN-NN-<slug>` si no existe.
+3. Escribe el código y las pruebas, ejecuta tú los comandos y arregla lo que falle hasta que todo pase.
+4. Documenta `docs/$ARGUMENTS.md` y termina con el repaso corto (3–5 puntos clave y 2–3 preguntas rápidas).
